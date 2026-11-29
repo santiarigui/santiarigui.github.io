@@ -24,6 +24,7 @@
 
   const resizeCanvas = () => {
     if (!canvas || !context) return;
+    window.cancelAnimationFrame(frame);
     width = window.innerWidth;
     height = window.innerHeight;
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
