@@ -343,3 +343,151 @@ h1, h2, h3 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   .aero-bubble { animation: none !important; }
 }
+
+/* The professional ending dissolves into a brighter, early-web personal world. */
+.aero-gateway {
+  position: relative;
+  display: grid;
+  height: 270px;
+  place-items: center;
+  overflow: hidden;
+  color: #efffff;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(56, 228, 218, .58), transparent 52%),
+    linear-gradient(180deg, #050505 0%, #07171d 43%, #075569 100%);
+  isolation: isolate;
+}
+.aero-gateway::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(189, 255, 191, .31), transparent 47%);
+  animation: gateway-glow 6s ease-in-out infinite alternate;
+  content: "";
+}
+.aero-gateway > p {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: -16px 0 0;
+  padding: 11px 18px;
+  border: 1px solid rgba(229, 255, 255, .38);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(133,229,237,.1));
+  box-shadow: inset 0 1px rgba(255,255,255,.58), 0 8px 30px rgba(0,30,46,.25);
+  backdrop-filter: blur(14px);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.aero-gateway > p span { color: rgba(239,255,255,.66); }
+.aero-gateway > p i { color: #d8ffae; font-size: 14px; font-style: normal; }
+.aero-gateway > p b { color: #f5ffff; font-weight: 500; }
+.gateway-wave {
+  position: absolute;
+  right: -12%;
+  bottom: -138px;
+  left: -12%;
+  height: 220px;
+  border: 1px solid rgba(217,255,251,.45);
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  background: linear-gradient(180deg, rgba(125,244,224,.7), #5ad6d2 34%, #2aaebc 100%);
+  box-shadow: inset 0 12px 28px rgba(255,255,255,.46), 0 -15px 50px rgba(81,240,221,.28);
+  animation: wave-arrive 8s ease-in-out infinite alternate;
+}
+.gateway-wave::before, .gateway-wave::after {
+  position: absolute;
+  inset: 13px 4% auto;
+  height: 56px;
+  border-top: 2px solid rgba(245,255,255,.44);
+  border-radius: 50%;
+  content: "";
+}
+.gateway-wave::after { inset: 30px 19% auto; border-color: rgba(228,255,195,.55); }
+.gateway-orbit {
+  position: absolute;
+  z-index: 1;
+  top: 2%;
+  left: calc(50% - 290px);
+  width: 580px;
+  height: 580px;
+  border: 1px solid rgba(151,247,242,.2);
+  border-radius: 50%;
+  transform: scaleY(.3);
+}
+.gateway-orbit-two { width: 760px; height: 760px; left: calc(50% - 380px); border-color: rgba(205,255,194,.13); transform: scaleY(.25); }
+.gateway-bubble {
+  position: absolute;
+  z-index: 2;
+  width: 31px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.83);
+  border-radius: 50%;
+  background: radial-gradient(circle at 29% 23%, #fff, rgba(200,255,255,.62) 10%, rgba(67,218,231,.16) 48%, rgba(255,255,255,.28) 73%, rgba(255,255,255,.78));
+  box-shadow: inset -4px -6px 12px rgba(11,115,151,.22), inset 3px 3px 8px rgba(255,255,255,.7), 0 0 23px rgba(142,255,249,.31);
+  animation: gateway-float 7s ease-in-out infinite;
+}
+.gateway-bubble-one { top: 20%; left: 25%; }
+.gateway-bubble-two { top: 36%; right: 22%; width: 18px; animation-delay: -3s; }
+.personal-world {
+  min-height: 1500px;
+  margin-top: 0;
+  background:
+    radial-gradient(ellipse at 76% 21%, rgba(213,255,240,.48), transparent 23%),
+    linear-gradient(180deg, #147d91 0%, #59d7db 27%, #b1f5eb 63%, #daf7c2 100%);
+}
+.personal-world::before {
+  top: 2%;
+  right: -8%;
+  left: -8%;
+  height: 360px;
+  background: radial-gradient(ellipse, rgba(255,255,255,.42), rgba(164,255,249,.18) 36%, transparent 70%);
+  animation: gateway-glow 9s ease-in-out infinite alternate;
+}
+.personal-content { padding-top: 92px; padding-bottom: 210px; }
+.aero-landscape { height: min(49vw, 570px); }
+.aero-cloud { animation: cloud-drift 28s ease-in-out infinite alternate; }
+.cloud-right { animation-delay: -12s; }
+.aero-transition-label { color: rgba(255,255,255,.88); }
+.aero-transition-label span { color: #f0ffb8; }
+.personal-heading { margin-top: 72px; }
+.personal-heading h2 { font-size: clamp(60px, 8.5vw, 102px); }
+.personal-intro { color: #f4ffff; }
+.memory-gallery { margin-top: 90px; }
+.memory-tile {
+  border-color: rgba(255,255,255,.82);
+  background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(227,255,250,.37) 55%, rgba(255,255,255,.5));
+  box-shadow: inset 0 1px rgba(255,255,255,.95), inset 0 -1px rgba(32,160,177,.18), 0 16px 38px rgba(13,98,116,.17);
+  transform: rotate(-.45deg);
+}
+.memory-small { transform: rotate(1deg); }
+.memory-offset { transform: rotate(-1.4deg); }
+.memory-tile:hover { transform: translateY(-6px) rotate(0); }
+.visual-sunrise { background: linear-gradient(180deg, #9ceeff 0%, #b4fbf3 43%, #eaffd1 44%, #58d5bc 100%); }
+.memory-horizon { background: linear-gradient(150deg, #d5ffae, #58d69a 62%, #119b9b); }
+.personal-footnote { color: #f3ffff; }
+.personal-footer { bottom: 24px; color: #16758a; border-color: rgba(14,118,140,.25); }
+.personal-footer a:hover { color: #0c7188; }
+@keyframes wave-arrive { to { transform: translateY(-18px) scaleX(1.035); } }
+@keyframes gateway-glow { to { opacity: .58; transform: scale(1.08); } }
+@keyframes gateway-float { 50% { transform: translate3d(5px,-13px,0); } }
+@keyframes cloud-drift { to { translate: 22px -7px; } }
+
+@media (max-width: 650px) {
+  .aero-gateway { height: 220px; }
+  .aero-gateway > p { gap: 9px; padding: 10px 12px; font-size: 6px; letter-spacing: .08em; }
+  .gateway-wave { bottom: -155px; height: 205px; }
+  .gateway-orbit { left: calc(50% - 190px); width: 380px; height: 380px; }
+  .gateway-orbit-two { left: calc(50% - 250px); width: 500px; height: 500px; }
+  .gateway-bubble-one { left: 12%; }.gateway-bubble-two { right: 11%; }
+  .personal-world { min-height: 1500px; }
+  .personal-content { padding-top: 76px; padding-bottom: 250px; }
+  .personal-heading { margin-top: 62px; }
+  .memory-gallery { margin-top: 68px; }
+  .personal-footer { bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aero-gateway::before, .gateway-wave, .gateway-bubble, .aero-cloud, .personal-world::before { animation: none !important; }
+}
