@@ -145,7 +145,7 @@ h1, h2, h3 { text-wrap: balance; }
 .closing-copy .drift-label { margin-bottom: 42px; }
 .closing-copy h2 { margin: 0 0 37px; font-size: clamp(75px, 12vw, 145px); font-weight: 520; letter-spacing: -.11em; line-height: .79; }
 .closing-copy h2 em { color: var(--acid); }
-.contact-quiet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 39px; font-style: normal; }
+.contact-quiet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; margin-top: 39px; font-style: normal; }
 .contact-quiet a { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 7px; padding: 11px 16px 0 0; border-top: 1px solid var(--hairline); color: var(--low); transition: border-color .2s ease, color .2s ease; }
 .contact-quiet a:hover { border-color: var(--acid); color: var(--acid); }
 .contact-quiet a > span { font-family: var(--mono); font-size: 7px; letter-spacing: .16em; }
