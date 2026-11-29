@@ -3,6 +3,7 @@
   const context = canvas?.getContext('2d', { alpha: true });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  const aeroGateway = document.querySelector('.aero-gateway');
   let width = 0;
   let height = 0;
   let pixelRatio = 1;
@@ -86,10 +87,29 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
     root.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+    if (!aeroGateway) return;
+    if (reducedMotion.matches) {
+      aeroGateway.style.setProperty('--portal-rise', '0px');
+      aeroGateway.style.setProperty('--portal-copy-rise', '0px');
+      aeroGateway.style.setProperty('--portal-scale', '1');
+      aeroGateway.style.setProperty('--portal-opacity', '1');
+      aeroGateway.style.setProperty('--portal-progress', '100%');
+      return;
+    }
+
+    const bounds = aeroGateway.getBoundingClientRect();
+    const transition = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+    aeroGateway.style.setProperty('--portal-rise', `${Math.round((1 - transition) * 150)}px`);
+    aeroGateway.style.setProperty('--portal-copy-rise', `${Math.round((1 - transition) * 48)}px`);
+    aeroGateway.style.setProperty('--portal-scale', (0.84 + transition * 0.16).toFixed(3));
+    aeroGateway.style.setProperty('--portal-opacity', (0.62 + transition * 0.38).toFixed(3));
+    aeroGateway.style.setProperty('--portal-progress', `${Math.round(transition * 100)}%`);
   };
 
   if (canvas && context) resizeCanvas();
   window.addEventListener('resize', resizeCanvas, { passive: true });
+  window.addEventListener('resize', updateScrollTrace, { passive: true });
   window.addEventListener('scroll', updateScrollTrace, { passive: true });
   updateScrollTrace();
 
@@ -108,6 +128,7 @@
     window.cancelAnimationFrame(frame);
     if (reducedMotion.matches) drawFrame();
     else drawFrame();
+    updateScrollTrace();
   });
 
   const revealItems = document.querySelectorAll('[data-reveal]');
