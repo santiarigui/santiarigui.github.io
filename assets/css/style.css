@@ -145,10 +145,12 @@ h1, h2, h3 { text-wrap: balance; }
 .closing-copy .drift-label { margin-bottom: 42px; }
 .closing-copy h2 { margin: 0 0 37px; font-size: clamp(75px, 12vw, 145px); font-weight: 520; letter-spacing: -.11em; line-height: .79; }
 .closing-copy h2 em { color: var(--acid); }
-.closing-github { display: inline-flex; align-items: center; gap: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--acid); color: var(--white); font-size: 12px; transition: color .2s ease; }
-.closing-github span { color: var(--acid); font-size: 16px; }.closing-github:hover { color: var(--acid); }
-.contact-quiet { display: flex; gap: 28px; margin-top: 35px; color: var(--low); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
-.contact-quiet span { display: flex; flex-direction: column; gap: 6px; }.contact-quiet b { color: var(--gray); font-weight: 400; }
+.contact-quiet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 39px; font-style: normal; }
+.contact-quiet a { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 7px; padding: 11px 16px 0 0; border-top: 1px solid var(--hairline); color: var(--low); transition: border-color .2s ease, color .2s ease; }
+.contact-quiet a:hover { border-color: var(--acid); color: var(--acid); }
+.contact-quiet a > span { font-family: var(--mono); font-size: 7px; letter-spacing: .16em; }
+.contact-quiet b { overflow-wrap: anywhere; color: var(--white); font-size: 9px; font-weight: 400; }
+.contact-quiet i { position: absolute; top: 10px; right: 0; color: var(--acid); font-size: 11px; font-style: normal; }
 .closing-orbit { position: absolute; top: 12%; right: 8%; width: min(34vw, 450px); aspect-ratio: 1; border: 1px solid rgba(201,255,66,.14); border-radius: 50%; }
 .closing-orbit::before, .closing-orbit::after, .closing-orbit span { position: absolute; inset: 14%; border: 1px solid var(--hairline); border-radius: 50%; content: ""; }
 .closing-orbit::after { inset: 28%; border-color: rgba(154,171,255,.18); border-style: dashed; animation: revolve 80s linear infinite reverse; }
@@ -231,7 +233,9 @@ h1, h2, h3 { text-wrap: balance; }
   .closing-copy { width: 100%; margin-top: 70px; }
   .closing-copy .drift-label { margin-bottom: 35px; }
   .closing-copy h2 { font-size: clamp(76px, 17vw, 112px); }
-  .contact-quiet { flex-direction: column; gap: 15px; }
+  .contact-quiet { grid-template-columns: 1fr; gap: 13px; margin-top: 29px; }
+  .contact-quiet a { gap: 4px; padding-top: 8px; }
+  .contact-quiet i { top: 7px; }
   .closing-orbit { top: 13%; right: -15%; width: 65vw; opacity: .8; }
   .journey-footer { right: 7vw; bottom: 18px; left: 7vw; flex-wrap: wrap; font-size: 6px; }
 }
