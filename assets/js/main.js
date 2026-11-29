@@ -95,6 +95,8 @@
       aeroGateway.style.setProperty('--portal-scale', '1');
       aeroGateway.style.setProperty('--portal-opacity', '1');
       aeroGateway.style.setProperty('--portal-progress', '100%');
+      aeroGateway.style.setProperty('--vortex-open', '1.12');
+      aeroGateway.style.setProperty('--vortex-rotation', '0deg');
       return;
     }
 
@@ -105,6 +107,8 @@
     aeroGateway.style.setProperty('--portal-scale', (0.84 + transition * 0.16).toFixed(3));
     aeroGateway.style.setProperty('--portal-opacity', (0.62 + transition * 0.38).toFixed(3));
     aeroGateway.style.setProperty('--portal-progress', `${Math.round(transition * 100)}%`);
+    aeroGateway.style.setProperty('--vortex-open', (0.38 + transition * 0.76).toFixed(3));
+    aeroGateway.style.setProperty('--vortex-rotation', `${Math.round((1 - transition) * -24)}deg`);
   };
 
   if (canvas && context) resizeCanvas();
