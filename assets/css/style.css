@@ -251,3 +251,95 @@ h1, h2, h3 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* A soft Frutiger Aero transition into the personal chapter. */
+.personal-world {
+  position: relative;
+  min-height: 1450px;
+  margin-top: 90px;
+  overflow: hidden;
+  color: #f5ffff;
+  background: linear-gradient(180deg, #050505 0%, #07151a 9%, #0b3440 25%, #55cbd0 57%, #d9fbf6 100%);
+  isolation: isolate;
+}
+.personal-world::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -15%;
+  left: -15%;
+  height: 430px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(97, 226, 225, .28), transparent 68%);
+  content: "";
+}
+.personal-content { position: relative; z-index: 2; width: min(1080px, 84%); margin-inline: auto; padding: 110px 0 280px; }
+.aero-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aero-landscape { position: absolute; right: 0; bottom: 0; left: 0; width: 100%; height: min(45vw, 520px); min-height: 340px; filter: drop-shadow(0 -14px 32px rgba(123, 248, 217, .18)); }
+.aero-bubble { position: absolute; display: block; border: 1px solid rgba(236, 255, 255, .58); border-radius: 50%; background: radial-gradient(circle at 31% 25%, rgba(255,255,255,.9), rgba(180,255,255,.3) 13%, rgba(96,229,245,.11) 42%, rgba(255,255,255,.08) 63%, rgba(255,255,255,.35)); box-shadow: inset -8px -12px 24px rgba(43, 178, 218, .2), inset 5px 6px 12px rgba(255,255,255,.38), 0 10px 34px rgba(15, 120, 153, .13); backdrop-filter: blur(3px); animation: bubble-drift 12s ease-in-out infinite; }
+.bubble-a { top: 9%; right: 14%; width: 83px; height: 83px; }
+.bubble-b { top: 33%; left: 7%; width: 36px; height: 36px; animation-delay: -4s; }
+.bubble-c { top: 50%; right: 5%; width: 22px; height: 22px; animation-delay: -8s; }
+.bubble-d { top: 19%; left: 39%; width: 15px; height: 15px; animation-delay: -2s; }
+.aero-cloud { position: absolute; width: 210px; height: 62px; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(226,255,255,.12)); filter: blur(1px); opacity: .54; }
+.aero-cloud::before, .aero-cloud::after { position: absolute; bottom: 10px; border-radius: 50%; background: inherit; content: ""; }
+.aero-cloud::before { left: 38px; width: 93px; height: 93px; }.aero-cloud::after { right: 35px; width: 75px; height: 75px; }
+.cloud-left { top: 21%; left: -45px; transform: scale(.75); }.cloud-right { top: 38%; right: -60px; transform: scale(.58); }
+.aero-transition-label { display: flex; align-items: center; gap: 11px; color: rgba(235,255,255,.72); font-family: var(--mono); font-size: 9px; letter-spacing: .15em; }
+.aero-transition-label span { color: #c9ffb1; }.aero-transition-label i { width: 25px; height: 1px; background: rgba(239,255,255,.48); }
+.personal-heading { position: relative; width: min(700px, 82%); margin: 85px 0 0 4%; }
+.personal-heading > p { margin: 0 0 17px; color: #b9f5ed; font-family: var(--mono); font-size: 8px; letter-spacing: .2em; }
+.personal-heading h2 { margin: 0; color: #f6ffff; font-size: clamp(62px, 9vw, 112px); font-weight: 560; letter-spacing: -.09em; line-height: .88; text-shadow: 0 5px 30px rgba(0, 45, 66, .2); }
+.personal-heading h2 em { color: #d7ff9e; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.glass-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 27px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.48); border-radius: 30px; color: #f4ffff; background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.08)); box-shadow: inset 0 1px rgba(255,255,255,.55), 0 8px 20px rgba(0,80,100,.12); backdrop-filter: blur(10px); font-family: var(--mono); font-size: 7px; letter-spacing: .12em; }
+.glass-chip i { width: 6px; height: 6px; border-radius: 50%; background: #d7ff9e; box-shadow: 0 0 9px #d7ff9e; }
+.personal-intro { width: min(320px, 45%); margin: -28px 5% 0 auto; color: #eaffff; font-size: 12px; line-height: 1.9; text-shadow: 0 1px 9px rgba(0,55,75,.2); }
+.memory-gallery { display: grid; grid-template-columns: 1.16fr .84fr; align-items: start; gap: 26px 34px; width: min(900px, 96%); margin: 112px auto 0; }
+.memory-tile { position: relative; z-index: 1; overflow: hidden; margin: 0; padding: 8px; border: 1px solid rgba(255,255,255,.7); border-radius: 18px 28px 18px 28px; background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(217,255,255,.18) 55%, rgba(255,255,255,.32)); box-shadow: inset 0 1px rgba(255,255,255,.9), inset 0 -1px rgba(39,166,194,.25), 0 19px 48px rgba(0, 81, 101, .2); backdrop-filter: blur(16px); transform: rotate(-1deg); transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
+.memory-tile:hover { z-index: 3; transform: translateY(-8px) rotate(0); box-shadow: inset 0 1px rgba(255,255,255,.9), 0 28px 60px rgba(0, 75, 103, .28); }
+.memory-large { grid-row: span 2; }
+.memory-small { width: 88%; justify-self: end; transform: rotate(2deg); }.memory-offset { margin-right: 12%; transform: rotate(-3deg); }
+.memory-visual { position: relative; min-height: 320px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 12px 21px 12px 21px; background: linear-gradient(155deg, #d5ffff, #54d4dd 47%, #148ea7); box-shadow: inset 0 1px 24px rgba(255,255,255,.45); }
+.memory-small .memory-visual { min-height: 190px; }
+.memory-visual::after { position: absolute; top: 0; left: 11%; width: 38%; height: 100%; transform: skewX(-24deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent); content: ""; }
+.visual-sunrise { background: linear-gradient(180deg, #9bf4ff 0%, #74dff0 42%, #d6fff3 43%, #27b8bc 100%); }
+.memory-sun { position: absolute; top: 17%; left: 22%; width: 94px; height: 94px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #fbffbd 34%, #a5efb6 80%); box-shadow: 0 0 40px rgba(255,255,198,.75), 0 0 100px rgba(229,255,190,.5); }
+.memory-reflection { position: absolute; top: 47%; left: 15%; width: 49%; height: 43%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,220,.76), rgba(255,255,255,0)); filter: blur(13px); }
+.memory-horizon { position: absolute; right: -10%; bottom: 8%; left: -10%; height: 37%; border-radius: 50% 50% 0 0; background: linear-gradient(150deg, #9cf6ab, #37bf8e 62%, #149c91); box-shadow: 0 -8px 24px rgba(228,255,207,.42); }
+.memory-glint { position: absolute; z-index: 1; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 15px 5px rgba(255,255,255,.74); }.glint-one { top: 39%; right: 22%; }.glint-two { right: 34%; bottom: 22%; width: 5px; height: 5px; }
+.visual-bubbles { display: grid; place-items: center; background: radial-gradient(ellipse at 47% 43%, #d8ffff, #62dbe2 43%, #2aa6bd 100%); }
+.glass-bubble { position: absolute; display: block; border: 1px solid rgba(255,255,255,.88); border-radius: 50%; background: radial-gradient(circle at 28% 24%, #fff 0, rgba(255,255,255,.7) 3%, rgba(208,255,255,.2) 15%, rgba(53,195,228,.08) 55%, rgba(255,255,255,.28) 72%, rgba(255,255,255,.85) 100%); box-shadow: inset -9px -12px 22px rgba(39,147,191,.22), inset 4px 5px 12px rgba(255,255,255,.62), 0 10px 25px rgba(0,100,139,.18); }
+.bubble-large { width: 118px; height: 118px; }.bubble-medium { width: 66px; height: 66px; margin: 82px 0 0 145px; }.bubble-small { width: 34px; height: 34px; margin: -107px 0 0 -137px; }
+.visual-sky { background: linear-gradient(155deg, #b9fbff 0%, #75e1ef 52%, #3cb0d0 100%); }
+.mini-cloud { position: absolute; width: 135px; height: 37px; border-radius: 40px; background: linear-gradient(#fff, rgba(255,255,255,.68)); box-shadow: 0 6px 20px rgba(255,255,255,.35); filter: drop-shadow(0 5px 6px rgba(53,154,185,.12)); }
+.mini-cloud::before, .mini-cloud::after { position: absolute; bottom: 5px; border-radius: 50%; background: inherit; content: ""; }.mini-cloud::before { left: 23px; width: 57px; height: 57px; }.mini-cloud::after { right: 20px; width: 48px; height: 48px; }
+.mini-cloud-a { top: 38%; left: 8%; transform: scale(.8); }.mini-cloud-b { top: 15%; right: 2%; transform: scale(.5); opacity: .7; }
+.sky-spark { position: absolute; top: 26%; left: 28%; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 19px 7px rgba(255,255,255,.9); }
+.memory-tile figcaption { display: flex; flex-direction: column; gap: 5px; padding: 12px 9px 10px; color: #14596b; }
+.memory-tile figcaption span { color: #40899a; font-family: var(--mono); font-size: 7px; letter-spacing: .12em; }
+.memory-tile figcaption b { font-size: 12px; font-weight: 600; }
+.personal-footnote { margin: 48px 4% 0 0; color: rgba(244,255,255,.8); font-family: var(--mono); font-size: 7px; letter-spacing: .16em; text-align: right; }
+.personal-footnote span { padding-left: 6px; color: #e1ffad; }
+@keyframes bubble-drift { 50% { transform: translate3d(7px,-15px,0); } }
+
+@media (max-width: 650px) {
+  .personal-world { min-height: 1500px; margin-top: 65px; background: linear-gradient(180deg, #050505 0%, #081c22 12%, #176276 43%, #a3f5e9 100%); }
+  .personal-content { width: 86%; padding-top: 82px; padding-bottom: 260px; }
+  .aero-landscape { height: 390px; min-height: 330px; width: 190%; max-width: none; left: -45%; }
+  .bubble-a { top: 10%; right: 9%; width: 60px; height: 60px; }.bubble-b { top: 35%; left: 2%; width: 26px; height: 26px; }
+  .aero-cloud { opacity: .38; }.cloud-left { top: 24%; left: -95px; }.cloud-right { top: 45%; right: -115px; }
+  .aero-transition-label { font-size: 7px; letter-spacing: .1em; }
+  .personal-heading { width: 100%; margin: 68px 0 0; }
+  .personal-heading h2 { font-size: clamp(58px, 15vw, 88px); }
+  .personal-intro { width: 76%; margin: 32px 0 0 auto; font-size: 11px; }
+  .memory-gallery { grid-template-columns: 1fr; gap: 20px; width: 94%; margin-top: 72px; }
+  .memory-large { grid-row: auto; }.memory-large .memory-visual { min-height: 260px; }
+  .memory-small { width: 82%; }.memory-offset { margin-right: 8%; }
+  .memory-small .memory-visual { min-height: 170px; }
+  .memory-sun { width: 74px; height: 74px; }
+  .personal-footnote { margin-top: 34px; font-size: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aero-bubble { animation: none !important; }
+}
