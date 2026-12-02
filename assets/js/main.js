@@ -124,8 +124,14 @@
   window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) window.cancelAnimationFrame(frame);
-    else if (!reducedMotion.matches) drawFrame();
+    if (document.hidden) {
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(gameFrame);
+      gameLastTime = 0;
+    } else {
+      if (!reducedMotion.matches) drawFrame();
+      if (gameState === 'playing') gameFrame = window.requestAnimationFrame(gameTick);
+    }
   });
 
   reducedMotion.addEventListener?.('change', () => {
@@ -134,6 +140,164 @@
     else drawFrame();
     updateScrollTrace();
   });
+
+  const gameCanvas = document.querySelector('.dino-game');
+  const gameContext = gameCanvas?.getContext('2d');
+  const gameButton = document.querySelector('.arcade-button');
+  const gameStatus = document.querySelector('.arcade-status');
+  let gameFrame = 0;
+  let gameState = 'ready';
+  let gameLastTime = 0;
+  let gameScore = 0;
+  let gameSpeed = 285;
+  let gameCloudOffset = 0;
+  let gameObstacles = [];
+  let nextObstacle = 440;
+  const gameWidth = 900;
+  const gameHeight = 260;
+  const groundY = 211;
+  const dino = { x: 92, y: groundY - 48, width: 39, height: 48, velocityY: 0, grounded: true, step: 0 };
+  let bestScore = 0;
+  try { bestScore = Number(window.localStorage.getItem('arrigui-dino-best')) || 0; } catch { /* Storage may be disabled. */ }
+
+  const announceGame = (message) => { if (gameStatus) gameStatus.textContent = message; };
+  const drawDino = () => {
+    const ctx = gameContext;
+    if (!ctx) return;
+    const x = dino.x;
+    const y = dino.y;
+    ctx.fillStyle = '#07516a';
+    ctx.beginPath();
+    ctx.moveTo(x + 4, y + 19); ctx.lineTo(x + 6, y + 9); ctx.lineTo(x + 14, y + 4);
+    ctx.lineTo(x + 16, y - 2); ctx.lineTo(x + 22, y + 4); ctx.lineTo(x + 29, y + 4);
+    ctx.lineTo(x + 36, y + 10); ctx.lineTo(x + 38, y + 24); ctx.lineTo(x + 35, y + 35);
+    ctx.lineTo(x + 12, y + 35); ctx.lineTo(x + 8, y + 29); ctx.lineTo(x + 1, y + 30);
+    ctx.lineTo(x - 3, y + 27); ctx.lineTo(x + 4, y + 24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f5ffff'; ctx.fillRect(x + 28, y + 11, 5, 5);
+    ctx.fillStyle = '#07364a'; ctx.fillRect(x + 31, y + 12, 2, 3);
+    ctx.fillStyle = '#168da0'; ctx.fillRect(x + 34, y + 23, 3, 2);
+    if (!dino.grounded || gameState !== 'playing') {
+      ctx.fillStyle = '#07516a'; ctx.fillRect(x + 12, y + 33, 7, 14); ctx.fillRect(x + 25, y + 33, 7, 14);
+      ctx.fillRect(x + 34, y + 21, 11, 4);
+    } else {
+      const alternate = Math.floor(dino.step) % 2 === 0;
+      ctx.fillStyle = '#07516a';
+      ctx.fillRect(x + 12, y + 33, 7, alternate ? 12 : 8);
+      ctx.fillRect(x + 25, y + 33, 7, alternate ? 8 : 12);
+      ctx.fillRect(x + 33, y + 21, 11, 4);
+      ctx.fillRect(x + 11, y + (alternate ? 44 : 40), 10, 4);
+      ctx.fillRect(x + 24, y + (alternate ? 40 : 44), 10, 4);
+    }
+  };
+
+  const drawGame = () => {
+    const ctx = gameContext;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, gameWidth, gameHeight);
+    const sky = ctx.createLinearGradient(0, 0, 0, gameHeight);
+    sky.addColorStop(0, '#9debf3'); sky.addColorStop(.7, '#d7f7e7'); sky.addColorStop(1, '#b7e9ca');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, gameWidth, gameHeight);
+    ctx.fillStyle = 'rgba(255,255,255,.48)';
+    for (let i = 0; i < 4; i += 1) {
+      const cloudX = ((i * 248 - gameCloudOffset * (.28 + i * .04)) % 1050 + 1050) % 1050 - 70;
+      const cloudY = 43 + (i % 2) * 26;
+      ctx.beginPath(); ctx.ellipse(cloudX, cloudY, 28, 8, 0, 0, Math.PI * 2); ctx.ellipse(cloudX - 14, cloudY + 1, 12, 9, 0, 0, Math.PI * 2); ctx.ellipse(cloudX + 12, cloudY, 14, 11, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(51,166,142,.15)';
+    ctx.beginPath(); ctx.moveTo(0, 179); ctx.quadraticCurveTo(165, 129, 318, 179); ctx.quadraticCurveTo(500, 135, 660, 178); ctx.quadraticCurveTo(800, 144, 900, 176); ctx.lineTo(900, groundY); ctx.lineTo(0, groundY); ctx.fill();
+    ctx.strokeStyle = 'rgba(12,105,116,.56)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(gameWidth, groundY); ctx.stroke();
+    ctx.fillStyle = 'rgba(20,120,127,.45)';
+    for (let i = 0; i < 28; i += 1) {
+      const dashX = ((i * 43 - gameCloudOffset * .8) % 950 + 950) % 950;
+      ctx.fillRect(dashX, groundY + 12 + (i % 3) * 5, 11 + (i % 4) * 3, 2);
+    }
+    gameObstacles.forEach((obstacle) => {
+      const x = obstacle.x;
+      ctx.fillStyle = obstacle.color;
+      ctx.fillRect(x + 8, groundY - obstacle.height, 14, obstacle.height);
+      ctx.fillRect(x, groundY - obstacle.height + 15, 10, 8);
+      ctx.fillRect(x + 1, groundY - obstacle.height + 8, 8, 17);
+      ctx.fillRect(x + 20, groundY - obstacle.height + 24, 10, 8);
+      ctx.fillRect(x + 22, groundY - obstacle.height + 17, 8, 17);
+      ctx.fillStyle = 'rgba(223,255,203,.72)';
+      ctx.fillRect(x + 11, groundY - obstacle.height + 7, 2, Math.max(5, obstacle.height - 16));
+    });
+    drawDino();
+    ctx.textAlign = 'right'; ctx.font = 'bold 17px ui-monospace, monospace'; ctx.fillStyle = '#07516a';
+    ctx.fillText(`HI ${String(bestScore).padStart(5, '0')}   ${String(Math.floor(gameScore)).padStart(5, '0')}`, 866, 30);
+    if (gameState !== 'playing') {
+      ctx.fillStyle = 'rgba(5,62,78,.82)'; ctx.textAlign = 'center'; ctx.font = '600 14px ui-monospace, monospace';
+      ctx.fillText(gameState === 'ready' ? 'PULSA INICIAR PARA JUGAR' : '¡FIN DE LA PARTIDA!', 450, 116);
+      ctx.font = '11px ui-monospace, monospace'; ctx.fillStyle = 'rgba(5,62,78,.65)';
+      ctx.fillText(gameState === 'ready' ? 'ESPACIO · FLECHA ARRIBA · TOCAR' : 'SALTA PARA VOLVER A INTENTARLO', 450, 139);
+    }
+  };
+
+  const finishGame = () => {
+    gameState = 'over';
+    window.cancelAnimationFrame(gameFrame);
+    gameFrame = 0;
+    if (gameScore > bestScore) {
+      bestScore = Math.floor(gameScore);
+      try { window.localStorage.setItem('arrigui-dino-best', String(bestScore)); } catch { /* Keep this run playable without storage. */ }
+      announceGame(`¡Nuevo récord: ${bestScore} puntos! Pulsa para volver a jugar.`);
+    } else announceGame(`Fin de la partida: ${Math.floor(gameScore)} puntos. Pulsa para intentarlo de nuevo.`);
+    if (gameButton) gameButton.innerHTML = 'JUGAR DE NUEVO <span aria-hidden="true">↗</span>';
+    drawGame();
+  };
+
+  const gameTick = (timestamp) => {
+    if (gameState !== 'playing' || !gameContext) return;
+    const delta = gameLastTime ? Math.min((timestamp - gameLastTime) / 1000, .032) : 0;
+    gameLastTime = timestamp;
+    gameScore += delta * 10;
+    gameSpeed = Math.min(590, 285 + gameScore * 1.3);
+    gameCloudOffset += gameSpeed * delta;
+    dino.step += delta * 11;
+    dino.velocityY += 1580 * delta;
+    dino.y += dino.velocityY * delta;
+    if (dino.y >= groundY - dino.height) { dino.y = groundY - dino.height; dino.velocityY = 0; dino.grounded = true; }
+    gameObstacles.forEach((obstacle) => { obstacle.x -= gameSpeed * delta; });
+    gameObstacles = gameObstacles.filter((obstacle) => obstacle.x > -45);
+    nextObstacle -= gameSpeed * delta;
+    if (nextObstacle <= 0) {
+      const height = 31 + Math.random() * 23;
+      gameObstacles.push({ x: gameWidth + 20, height, color: Math.random() > .5 ? '#268c72' : '#38a47c' });
+      nextObstacle = 285 + Math.random() * 260 + Math.max(0, 180 - gameScore * 1.2);
+    }
+    const dinoBox = { left: dino.x + 5, right: dino.x + dino.width - 2, top: dino.y + 5, bottom: dino.y + dino.height };
+    const hit = gameObstacles.some((obstacle) => dinoBox.right > obstacle.x + 2 && dinoBox.left < obstacle.x + 29 && dinoBox.bottom > groundY - obstacle.height + 3 && dinoBox.top < groundY);
+    if (hit) { finishGame(); return; }
+    drawGame();
+    gameFrame = window.requestAnimationFrame(gameTick);
+  };
+
+  const beginGame = () => {
+    window.cancelAnimationFrame(gameFrame);
+    gameState = 'playing'; gameLastTime = 0; gameScore = 0; gameSpeed = 285; gameCloudOffset = 0; gameObstacles = []; nextObstacle = 440;
+    dino.y = groundY - dino.height; dino.velocityY = 0; dino.grounded = true; dino.step = 0;
+    if (gameButton) gameButton.innerHTML = 'REINICIAR PARTIDA <span aria-hidden="true">↻</span>';
+    announceGame('Partida en curso. Usa espacio, flecha arriba o toca el juego para saltar.');
+    drawGame(); gameFrame = window.requestAnimationFrame(gameTick);
+  };
+
+  const jump = () => {
+    if (gameState !== 'playing') { beginGame(); dino.velocityY = -590; dino.grounded = false; return; }
+    if (!dino.grounded) return;
+    dino.velocityY = -590; dino.grounded = false; dino.step = 0;
+  };
+
+  if (gameCanvas && gameContext) {
+    drawGame();
+    gameButton?.addEventListener('click', () => {
+      if (gameState === 'playing') beginGame();
+      else { beginGame(); gameCanvas.focus({ preventScroll: true }); }
+    });
+    gameCanvas.addEventListener('keydown', (event) => {
+      if (event.code === 'Space' || event.code === 'ArrowUp') { event.preventDefault(); jump(); }
+    });
+    gameCanvas.addEventListener('pointerdown', (event) => { event.preventDefault(); jump(); gameCanvas.focus({ preventScroll: true }); });
+  }
 
   const revealItems = document.querySelectorAll('[data-reveal]');
   if (!reducedMotion.matches && 'IntersectionObserver' in window) {
