@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "arcadeScores": {
+      ".read": true,
+      ".indexOn": ["score"],
+      "$uid": {
+        ".write": "auth !== null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['uid', 'nickname', 'score'])",
+        "uid": {
+          ".validate": "newData.isString() && newData.val() === $uid"
+        },
+        "nickname": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+        },
+        "score": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99999 && (!data.exists() || newData.val() >= data.val())"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

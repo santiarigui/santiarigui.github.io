@@ -323,7 +323,20 @@
               <canvas class="dino-game" width="900" height="260" tabindex="0" role="img" aria-label="Juego del dinosaurio: salta sobre los cactus para sumar puntos."></canvas>
               <div class="arcade-controls"><p class="arcade-status" aria-live="polite">Pulsa iniciar y salta los cactus.</p><button class="arcade-button" type="button">INICIAR PARTIDA <span aria-hidden="true">↗</span></button></div>
             </div>
-            <p class="arcade-note">ESQUIVA LOS CACTUS · RÉCORD GUARDADO EN ESTE DISPOSITIVO</p>
+            <div class="arcade-social">
+              <section class="leaderboard" aria-labelledby="leaderboard-title">
+                <div class="leaderboard-heading"><div><span>RANKING GLOBAL · TOP 5</span><h4 id="leaderboard-title">Hall de la fama</h4></div><div class="leaderboard-actions"><span class="leaderboard-live"><i></i><span>CONECTANDO</span></span><button class="leaderboard-refresh" type="button" aria-label="Actualizar ranking" title="Actualizar ranking">↻</button></div></div>
+                <ol class="leaderboard-list" aria-live="polite"><li class="leaderboard-empty">Conectando con el ranking global…</li></ol>
+                <form class="score-submit" hidden>
+                  <label for="arcade-player">Registra tu marca <span>(elige un apodo público)</span></label>
+                  <div><input id="arcade-player" name="nickname" type="text" maxlength="16" minlength="2" autocomplete="nickname" placeholder="Tu apodo" required><button type="submit">SUBIR PUNTAJE <span aria-hidden="true">↗</span></button></div>
+                  <p>Comparte solo un apodo; no pongas datos personales.</p>
+                </form>
+                <p class="leaderboard-message" aria-live="polite"></p>
+              </section>
+              <aside class="arcade-prize"><span>✦ PREMIO DIGITAL</span><b>Dino Legendario</b><p>Quien alcance el puesto #1 se lleva su nombre al Hall de la Fama de Arrigui Arcade.</p><i aria-hidden="true">🏆</i></aside>
+            </div>
+            <p class="arcade-note">UNA PARTIDA MÁS · PUNTAJES Y APODOS VISIBLES PARA TODOS</p>
           </section>
           <p class="personal-footnote" data-reveal>FOTOGRAFÍAS Y PIEZAS PERSONALES <span>✳</span></p>
         </div>
@@ -332,6 +345,8 @@
       <footer class="journey-footer personal-footer"><span>SANTIAGO ARRIGUI</span><span>PORTAFOLIO PERSONAL</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
     </main>
 
+    <script src="assets/js/firebase-config.js"></script>
     <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/firebase-leaderboard.js"></script>
   </body>
 </html>

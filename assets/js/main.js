@@ -145,6 +145,7 @@
   const gameContext = gameCanvas?.getContext('2d');
   const gameButton = document.querySelector('.arcade-button');
   const gameStatus = document.querySelector('.arcade-status');
+  const leaderboardForm = document.querySelector('.score-submit');
   let gameFrame = 0;
   let gameState = 'ready';
   let gameLastTime = 0;
@@ -240,8 +241,14 @@
     if (gameScore > bestScore) {
       bestScore = Math.floor(gameScore);
       try { window.localStorage.setItem('arrigui-dino-best', String(bestScore)); } catch { /* Keep this run playable without storage. */ }
-      announceGame(`¡Nuevo récord: ${bestScore} puntos! Pulsa para volver a jugar.`);
+      announceGame(`¡Nuevo récord personal: ${bestScore} puntos! Registra tu marca en el ranking.`);
     } else announceGame(`Fin de la partida: ${Math.floor(gameScore)} puntos. Pulsa para intentarlo de nuevo.`);
+    if (Math.floor(gameScore) > 0) {
+      const finalScore = Math.floor(gameScore);
+      window.ARRIGUI_PENDING_SCORE = finalScore;
+      if (leaderboardForm) leaderboardForm.hidden = false;
+      window.dispatchEvent(new CustomEvent('arrigui:score-ready', { detail: { score: finalScore } }));
+    }
     if (gameButton) gameButton.innerHTML = 'JUGAR DE NUEVO <span aria-hidden="true">↗</span>';
     drawGame();
   };
