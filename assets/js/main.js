@@ -241,12 +241,18 @@
     if (gameScore > bestScore) {
       bestScore = Math.floor(gameScore);
       try { window.localStorage.setItem('arrigui-dino-best', String(bestScore)); } catch { /* Keep this run playable without storage. */ }
-      announceGame(`¡Nuevo récord personal: ${bestScore} puntos! Registra tu marca en el ranking.`);
-    } else announceGame(`Fin de la partida: ${Math.floor(gameScore)} puntos. Pulsa para intentarlo de nuevo.`);
+    }
+    announceGame(`Partida terminada: ${Math.floor(gameScore)} puntos. Escribe tu apodo debajo del juego para entrar al ranking.`);
     if (Math.floor(gameScore) > 0) {
       const finalScore = Math.floor(gameScore);
       window.ARRIGUI_PENDING_SCORE = finalScore;
-      if (leaderboardForm) leaderboardForm.hidden = false;
+      if (leaderboardForm) {
+        leaderboardForm.hidden = false;
+        leaderboardForm.classList.remove('score-submit-ready');
+        void leaderboardForm.offsetWidth;
+        leaderboardForm.classList.add('score-submit-ready');
+        leaderboardForm.elements.nickname?.focus({ preventScroll: true });
+      }
       window.dispatchEvent(new CustomEvent('arrigui:score-ready', { detail: { score: finalScore } }));
     }
     if (gameButton) gameButton.innerHTML = 'JUGAR DE NUEVO <span aria-hidden="true">↗</span>';
