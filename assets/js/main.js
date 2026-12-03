@@ -264,7 +264,8 @@
     const delta = gameLastTime ? Math.min((timestamp - gameLastTime) / 1000, .032) : 0;
     gameLastTime = timestamp;
     gameScore += delta * 10;
-    gameSpeed = Math.min(590, 285 + gameScore * 1.3);
+    // Ramp the pace slowly and cap it so jumps remain manageable.
+    gameSpeed = Math.min(440, 285 + gameScore * 0.45);
     gameCloudOffset += gameSpeed * delta;
     dino.step += delta * 11;
     dino.velocityY += 1580 * delta;
@@ -276,7 +277,8 @@
     if (nextObstacle <= 0) {
       const height = 31 + Math.random() * 23;
       gameObstacles.push({ x: gameWidth + 20, height, color: Math.random() > .5 ? '#268c72' : '#38a47c' });
-      nextObstacle = 285 + Math.random() * 260 + Math.max(0, 180 - gameScore * 1.2);
+      // Keep a generous time gap between cacti even as the world speeds up.
+      nextObstacle = gameSpeed * (1.45 + Math.random() * 0.3);
     }
     const dinoBox = { left: dino.x + 5, right: dino.x + dino.width - 2, top: dino.y + 5, bottom: dino.y + dino.height };
     const hit = gameObstacles.some((obstacle) => dinoBox.right > obstacle.x + 2 && dinoBox.left < obstacle.x + 29 && dinoBox.bottom > groundY - obstacle.height + 3 && dinoBox.top < groundY);
