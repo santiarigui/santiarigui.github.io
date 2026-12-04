@@ -1,26 +1,34 @@
-# Configurar el ranking global con Firebase gratis
+# Configurar Firebase para el ranking
 
-## 1. Crear el proyecto
+El portafolio es estático y se publica en GitHub Pages. Firebase proporciona la autenticación anónima y la base de datos del ranking; no se instala un servidor propio.
+
+## 1. Proyecto y aplicación web
 
 1. Abre [Firebase Console](https://console.firebase.google.com/) e inicia sesión con Google.
-2. Pulsa **Add project** y ponle un nombre, por ejemplo `Arrigui Arcade`.
-3. Puedes dejar Google Analytics desactivado para este minijuego.
-4. Cuando el proyecto esté listo, pulsa el ícono **Web (`</>`)** para registrar una app web. Ponle `Arrigui Portfolio` y copia su objeto `firebaseConfig`.
+2. Crea o selecciona el proyecto `arrigui-arcade`.
+3. En **Configuración del proyecto → General → Tus aplicaciones**, registra o selecciona la aplicación web del portafolio.
+4. Copia la configuración web y revisa que sus campos estén en `assets/js/firebase-config.js`: `apiKey`, `authDomain`, `databaseURL`, `projectId` y `appId`.
 
-## 2. Crear la base de datos
+La configuración web es pública. No copies claves privadas de administrador, contraseñas ni archivos de cuentas de servicio al sitio.
 
-1. En **Build → Realtime Database**, pulsa **Create Database**.
-2. Escoge una ubicación cercana y selecciona **Locked mode**.
-3. En la pestaña **Rules**, reemplaza las reglas por todo el contenido de [firebase-database.rules.json](firebase-database.rules.json) y pulsa **Publish**.
+## 2. Realtime Database y reglas
 
-Las reglas dejan el ranking visible para los visitantes, pero cada apodo solo puede modificar su propia marca. La página usa autenticación anónima para identificar cada navegador sin pedir correo o contraseña.
+1. En **Compilación → Realtime Database**, crea la base de datos en una región cercana.
+2. Abre la pestaña **Reglas**.
+3. Copia el contenido de [`firebase-database.rules.json`](firebase-database.rules.json) y publícalo.
 
-## 3. Activar visitas anónimas
+Las reglas permiten consultar el ranking; cada visitante autenticado solo puede escribir en el registro asociado a su propio `uid`. También validan el apodo, el rango del puntaje y los campos permitidos.
 
-En **Build → Authentication → Sign-in method**, habilita **Anonymous**. Luego, en los ajustes de Authentication, agrega `arrigui.me` a **Authorized domains**.
+## 3. Authentication anónima
 
-## 4. Pegar la configuración web
+1. Ve a **Compilación → Authentication → Método de acceso**.
+2. Activa **Anónimo**.
+3. En los ajustes de Authentication, incluye `arrigui.me` entre los dominios autorizados. Para pruebas locales, autoriza también `localhost` si no aparece.
 
-En **Project settings → General → Your apps**, copia los campos `apiKey`, `authDomain`, `databaseURL`, `projectId` y `appId` en [firebase-config.js](assets/js/firebase-config.js). El `databaseURL` aparece también en la página de Realtime Database.
+La autenticación anónima crea una identidad para el navegador sin solicitar correo ni contraseña.
 
-No necesitas copiar una clave secreta: la configuración de una app web de Firebase es pública y las reglas de la base de datos controlan el acceso.
+## 4. Cómo comprobar que está conectado
+
+Abre la sección del juego. El indicador del ranking debe cambiar a **EN LÍNEA** y cargar hasta cinco marcas. Al terminar una partida, escribe un apodo de 2 a 16 caracteres y envía la marca. En Realtime Database aparecerá bajo `arcadeScores`.
+
+Si aparece **SIN CONEXIÓN**, revisa la URL `databaseURL`, la configuración web, el método anónimo, los dominios autorizados y las reglas publicadas. La guía del código está en [`docs/GUIA-DEL-CODIGO.md`](docs/GUIA-DEL-CODIGO.md).
